@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="یک برنامه ساده و کاربردی برای ثبت، جست‌وجو و مدیریت کارهای روزانه">
+  <meta name="color-scheme" content="light dark">
+  <title>DailyTasks | مدیریت کارهای روزانه</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="header-right">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="m7 12.5 3.2 3.2L17.5 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 12a8 8 0 1 1-4.2-7.05" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">برنامه‌ریزی ساده، هر روز</p>
+          <h1>مدیریت کارها</h1>
+        </div>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="فعال‌کردن حالت تاریک"
+        title="تغییر پوسته"
+      >
+        <span aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <section class="task-card" aria-labelledby="page-title">
+      <div class="control-panel">
+        <label class="search-box" for="search-input">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="جست‌وجو در کارها..."
+            autocomplete="off"
+            aria-label="جست‌وجو در عنوان کارها"
+          >
+        </label>
+
+        <div class="filters" role="group" aria-label="فیلتر کارها">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">همه</button>
+          <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">انجام‌نشده</button>
+          <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">انجام‌شده</button>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">اقدام بعدی چیست؟</p>
+          <h2 id="page-title">فهرست کارهای من</h2>
+        </div>
+        <div class="task-counter" aria-live="polite" aria-atomic="true">
+          <span id="remaining-count">۰</span>
+          <span>باقی‌مانده</span>
+        </div>
+      </div>
+
+      <div class="stats-row" aria-label="آمار کارها">
+        <div class="stat-item">
+          <span class="stat-value" id="total-count">۰</span>
+          <span class="stat-label">مجموع کارها</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="completed-count">۰</span>
+          <span class="stat-label">انجام‌شده</span>
+        </div>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="visually-hidden" for="task-input">عنوان کار جدید</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="مثلاً: مطالعه فصل اول ریاضی"
+          autocomplete="off"
+          required
+        >
+
+        <label class="visually-hidden" for="priority-select">اولویت کار</label>
+        <select id="priority-select" class="priority-select" name="priority">
+          <option value="low">اولویت کم</option>
+          <option value="medium" selected>اولویت متوسط</option>
+          <option value="high">اولویت زیاد</option>
+        </select>
+
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">＋</span>
+          افزودن کار
+        </button>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+      <div class="list-heading">
+        <h2>کارهای ثبت‌شده</h2>
+        <span id="visible-count" class="total-count">۰ کار</span>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="فهرست کارهای روزانه"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <p class="empty-title">هنوز کاری ثبت نکرده‌ای</p>
+        <p class="empty-description">اولین کار خودت را اضافه کن و شروع کن.</p>
+      </div>
+
+      <div id="no-results" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <p class="empty-title">کاری پیدا نشد</p>
+        <p class="empty-description">عبارت جست‌وجو یا فیلتر انتخاب‌شده را تغییر بده.</p>
+      </div>
+
+      <footer class="card-footer">
+        <div class="footer-actions">
+          <span class="save-note"><span class="save-dot" aria-hidden="true"></span> ذخیره خودکار در همین مرورگر</span>
+          <button id="clear-completed" class="clear-btn" type="button" disabled>پاک‌کردن انجام‌شده‌ها</button>
+        </div>
+      </footer>
+    </section>
+
+    <dialog id="edit-modal" class="modal" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <h2 id="edit-title">ویرایش کار</h2>
+        <label for="edit-input">عنوان کار</label>
+        <input type="text" id="edit-input" maxlength="120" required>
+
+        <label for="edit-priority">اولویت</label>
+        <select id="edit-priority" class="priority-select">
+          <option value="low">کم</option>
+          <option value="medium">متوسط</option>
+          <option value="high">زیاد</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-edit" class="secondary-button">انصراف</button>
+          <button type="submit" class="primary-button">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="app-credit">ساخته‌شده با HTML، CSS و JavaScript</p>
+  </main>
+</body>
+</html>
