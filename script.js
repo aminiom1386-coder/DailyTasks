@@ -178,3 +178,36 @@ taskInput.addEventListener("input", () => {
 });
 
 renderTasks();
+ // --- Theme Logic ---
+const themeToggleBtn = document.getElementById("theme-toggle");
+const rootElement = document.documentElement;
+
+// Check saved preference or system preference
+function getPreferredTheme() {
+    const savedTheme = localStorage.getItem("dailytasks.theme");
+    if (savedTheme) return savedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function setTheme(theme) {
+    rootElement.setAttribute("data-theme", theme);
+    localStorage.setItem("dailytasks.theme", theme);
+    themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+// Initialize theme
+setTheme(getPreferredTheme());
+
+// Toggle Event
+themeToggleBtn.addEventListener("click", () => {
+    const currentTheme = rootElement.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    setTheme(newTheme);
+});
+
+// Listen for system changes
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    if (!localStorage.getItem("dailytasks.theme")) {
+        setTheme(e.matches ? "dark" : "light");
+    }
+});
