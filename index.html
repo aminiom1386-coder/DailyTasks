@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="یک برنامه ساده برای ثبت و مدیریت کارهای روزانه">
+  <title>کارهای من | DailyTasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m7 12.5 3.2 3.2L17.5 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 12a8 8 0 1 1-4.2-7.05" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">برنامه‌ریزی ساده، هر روز</p>
+        <h1>کارهای من</h1>
+      </div>
+    </header>
+
+    <section class="task-card" aria-labelledby="page-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">فهرست شخصی شما</p>
+          <h2 id="page-title">امروز چه کاری داری؟</h2>
+        </div>
+        <div class="task-counter" aria-live="polite" aria-atomic="true">
+          <span id="remaining-count">۰</span>
+          <span>باقی‌مانده</span>
+        </div>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="visually-hidden" for="task-input">عنوان کار جدید</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="مثلاً: مطالعه فصل اول ریاضی"
+          autocomplete="off"
+          required
+        >
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">＋</span>
+          افزودن کار
+        </button>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+      <div class="list-heading">
+        <h2>فهرست کارها</h2>
+        <span id="total-count" class="total-count">۰ کار</span>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="فهرست کارهای روزانه"></ul>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <p class="empty-title">هنوز کاری ثبت نکرده‌ای</p>
+        <p class="empty-description">اولین کار امروزت را بنویس و شروع کن.</p>
+      </div>
+
+      <footer class="card-footer">
+        <span>کارها به‌صورت خودکار در همین مرورگر ذخیره می‌شوند.</span>
+      </footer>
+    </section>
+
+    <p class="app-credit">ساخته‌شده برای مدیریت ساده‌تر روزها</p>
+  </main>
+</body>
+</html>
